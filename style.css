@@ -1454,3 +1454,24 @@ a:focus-visible {
 [hidden] {
     display: none !important;
 }
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo img {
+    width: 32px;
+    height: 32px;
+}
+
+.brand-logo h2 {
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .brand-logo {
+        display: none;
+    }
+}
