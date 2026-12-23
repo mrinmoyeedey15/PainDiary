@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pain Details - PainDiary</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="details-main">
+
+        <div class="details-header">
+
+            <div>
+
+                <p class="details-label">
+                    Pain history / Pain history details
+                </p>
+
+                <h1>Pain Entry Details</h1>
+
+                <p>Review your recorded pain information.</p>
+
+            </div>
+
+            <a href="index.html" class="back-button">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+        <section class="details-card">
+
+            <div class="details-card-header">
+
+                <div>
+
+                    <h2>Pain Information</h2>
+
+                    <p>Details of your selected entry</p>
+
+                </div>
+
+                <span class="details-icon">♡</span>
+
+            </div>
+
+
+            <div class="details-score-box">
+
+                <p>PAIN SCORE</p>
+
+                <div>
+
+                    <span id="detail-score">--</span>
+
+                    <small>/10</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-information">
+
+                <div class="detail-row">
+
+                    <span>Recorded Date</span>
+
+                    <strong id="detail-date">--</strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>Pain Location</span>
+
+                    <strong id="detail-location">--</strong>
+
+                </div>
+
+
+                <div class="detail-notes">
+
+                    <span>Personal Notes</span>
+
+                    <p id="detail-notes">No notes available.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="navigation.js"></script>
+
+    <script src="pain-details.js"></script>
+
+    <script src="sidebar.js"></script>
+
+</body>
+</html>

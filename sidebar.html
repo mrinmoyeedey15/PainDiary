@@ -1,0 +1,77 @@
+<nav class="sidebar" aria-label="Main navigation">
+
+    <h2>PainDiary</h2>
+    <p class="sidebar-subtitle">Your Personal Pain Tracker</p>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="index.html">
+                <span>▦</span>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="index.html#log-pain"
+                onclick="handleLogPainClick(event)">
+                <span>✎</span>
+                <span>Log Pain</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="pain-history.html">
+                <span>◷</span>
+                <span>Pain History</span>
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="user-area">
+
+        <div class="user-profile">
+
+            <button type="button" class="profile-main"
+                onclick="openProfileDialog()">
+
+                <span class="profile-photo">
+                    <img src="user-circle.svg" alt="">
+                </span>
+
+                <span class="profile-info">
+
+                    <span class="profile-name">Guest User</span>
+
+                    <span class="profile-description">
+                        Sign in to your account
+                    </span>
+
+                </span>
+
+            </button>
+
+            <button type="button" class="profile-arrow"
+                onclick="toggleAccountMenu()"
+                aria-label="Account menu">
+
+                ⌃
+
+            </button>
+
+        </div>
+
+        <div class="account-menu" id="account-menu" hidden>
+
+            <button type="button" onclick="logoutUser()">
+
+                ↪ Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>

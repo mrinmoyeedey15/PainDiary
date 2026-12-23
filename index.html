@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PainDiary - Daily Pain Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="dashboard">
+
+    <div id="sidebar-container"></div>
+
+    <dialog id="profile-dialog" aria-labelledby="profile-title">
+
+        <form method="dialog">
+            <button type="submit" class="close-button" aria-label="Close popup">×</button>
+        </form>
+
+        <h2 id="profile-title">Welcome back</h2>
+
+        <p id="profile-description">
+            Sign in to continue to your dashboard.
+        </p>
+
+        <div class="login-tabs">
+
+            <button type="button" class="active" id="signin-tab" onclick="showSignIn()">
+                Sign in
+            </button>
+
+            <button type="button" id="signup-tab" onclick="showSignUp()">
+                Create account
+            </button>
+
+        </div>
+
+        <form class="login-form" onsubmit="event.preventDefault(); validateForm();">
+
+            <div id="name-field" hidden>
+
+                <label for="fullname">Full name</label>
+
+                <input type="text" id="fullname" placeholder="Enter your full name">
+
+            </div>
+
+            <label for="email">Email address</label>
+
+            <input type="email" id="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+
+            <div class="password-box">
+
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <button type="button" class="password-toggle"
+                    onclick="togglePassword()" aria-label="Show or hide password">
+
+                    <img src="eye.svg" id="eye-icon" alt="">
+
+                </button>
+
+            </div>
+
+            <div id="confirm-field" hidden>
+
+                <label for="confirm-password">Confirm password</label>
+
+                <input type="password" id="confirm-password"
+                    placeholder="Confirm your password">
+
+            </div>
+
+            <p id="error-message" role="alert"></p>
+
+            <button type="submit" id="login-button">
+                Sign in to PainDiary →
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <div class="hero-section">
+
+        <div class="welcome-text">
+
+            <h1>Welcome to PainDiary</h1>
+
+            <p>Track your pain, understand your patterns.</p>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img src="pain-illustration.png" alt="Healthcare illustration">
+
+        </div>
+
+
+        <div class="dashboard-class">
+
+            <div class="summary-card" id="log-pain">
+
+                <div class="calendar-icon">📅</div>
+
+                <div class="pain-info">
+
+                    <h3>Today's Pain</h3>
+
+                    <h2>--/10</h2>
+
+                    <p>No pain recorded yet</p>
+
+                </div>
+
+                <div class="card-divider"></div>
+
+                <button type="button" onclick="openPainDialog()">
+
+                    ✎ Log Today's Pain →
+
+                </button>
+
+
+                <dialog id="pain-dialog" aria-labelledby="pain-dialog-title">
+
+                    <form method="dialog">
+
+                        <button type="submit" class="close-button"
+                            aria-label="Close popup">×</button>
+
+                    </form>
+
+                    <h2 id="pain-dialog-title">Log Today's Pain</h2>
+
+                    <p>
+                        Record your pain level to understand your daily patterns.
+                    </p>
+
+                    <form class="pain-form" onsubmit="event.preventDefault(); savePain();">
+
+                        <label for="pain-score">Pain Score (0-10)</label>
+
+                        <select id="pain-score" required>
+
+                            <option value="">Select pain level</option>
+                            <option value="0">0 - No pain</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10 - Worst pain</option>
+
+                        </select>
+
+
+                        <label for="pain-location">Pain location</label>
+
+                        <select id="pain-location">
+
+                            <option value="">Select pain location</option>
+                            <option value="Head">Head</option>
+                            <option value="Neck">Neck</option>
+                            <option value="Shoulder">Shoulder</option>
+                            <option value="Back">Back</option>
+                            <option value="Chest">Chest</option>
+                            <option value="Stomach">Stomach</option>
+                            <option value="Leg">Leg</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+
+                        <label for="pain-notes">Notes (optional)</label>
+
+                        <textarea id="pain-notes"
+                            placeholder="Add a short note..." rows="3"></textarea>
+
+
+                        <button type="submit" class="save-pain">
+                            Save Pain Entry →
+                        </button>
+
+                    </form>
+
+                </dialog>
+
+            </div>
+
+        </div>
+
+
+        <section class="pain-trend">
+
+            <p>Last 7 days</p>
+
+            <h2>Your Pain Trend</h2>
+
+            <canvas id="painchart"></canvas>
+
+        </section>
+
+
+        <section class="pain-history">
+
+            <div class="history-icon">▥</div>
+
+            <div class="history-text">
+
+                <h2>Pain History</h2>
+
+                <p>View your past entries and pain trends.</p>
+
+                <div id="history-list"></div>
+
+            </div>
+
+            <button type="button"
+                aria-label="View pain history"
+                onclick="window.location.href='pain-history.html'">
+
+                ›
+
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+    <script src="navigation.js"></script>
+
+    <script src="sidebar.js"></script>
+
+</body>
+</html>

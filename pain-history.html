@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pain History - PainDiary</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body data-page="history">
+
+    <div id="sidebar-container"></div>
+
+
+    <main class="history-page">
+
+        <section class="history-content">
+
+            <div class="history-heading">
+
+                <div>
+
+                    <h1>Understand your pain over time</h1>
+
+                    <p>
+                        Look back at your check-ins and notice what's changing.
+                    </p>
+
+                </div>
+
+                <input type="month" id="history-month">
+
+            </div>
+
+
+            <div class="history-summary">
+
+                <article class="history-summary-card">
+
+                    <p>Monthly average</p>
+
+                    <h2 id="monthly-average">--<small>/10</small></h2>
+
+                    <span id="monthly-change">
+                        Your monthly pain average
+                    </span>
+
+                </article>
+
+
+                <article class="history-summary-card">
+
+                    <p>Lowest pain day</p>
+
+                    <h2 id="lowest-pain">--<small>/10</small></h2>
+
+                    <span id="lowest-date">No records available</span>
+
+                </article>
+
+
+                <article class="history-summary-card">
+
+                    <p>Most common area</p>
+
+                    <h2 id="common-area">--</h2>
+
+                    <span id="common-area-percentage">
+                        Your recorded pain locations
+                    </span>
+
+                </article>
+
+            </div>
+
+
+            <section class="timeline-section">
+
+                <div class="timeline-header">
+
+                    <div>
+
+                        <span class="timeline-label">YOUR CHECK-INS</span>
+
+                        <h2>Entry timeline</h2>
+
+                    </div>
+
+
+                    <div class="history-filters">
+
+                        <button class="filter-btn active" data-filter="All">
+                            All
+                        </button>
+
+                        <button class="filter-btn" data-filter="Lower back">
+                            Lower back
+                        </button>
+
+                        <button class="filter-btn" data-filter="Neck">
+                            Neck
+                        </button>
+
+                        <button class="filter-btn" data-filter="Head">
+                            Head
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-table-wrapper">
+
+                    <table class="timeline-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Date</th>
+                                <th>Pain Level</th>
+                                <th>Area</th>
+                                <th>Possible Trigger</th>
+                                <th>Note</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="timeline-entries"></tbody>
+
+                    </table>
+
+                    <p id="empty-history" hidden>
+                        No pain records found.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <script src="navigation.js"></script>
+
+    <script src="pain-history.js"></script>
+
+    <script src="sidebar.js"></script>
+
+</body>
+</html>
