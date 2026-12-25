@@ -194,3 +194,43 @@ document.querySelectorAll(".filter-btn").forEach(function(button) {
 monthInput.addEventListener("change", showTimeline);
 
 showTimeline();
+
+function updatePainChart() {
+
+    const today = new Date();
+
+    const startOfWeek = new Date(today);
+    startOfWeek.setDate(today.getDate() - today.getDay());
+
+    const labels = [];
+    const scores = [];
+
+    for (let i = 0; i < 7; i++) {
+
+        const currentDate = new Date(startOfWeek);
+        currentDate.setDate(startOfWeek.getDate() + i);
+
+        const day = String(currentDate.getDate()).padStart(2, "0");
+        const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+        const year = currentDate.getFullYear();
+
+        const dateString = `${day}/${month}/${year}`;
+
+        labels.push(
+            currentDate.toLocaleDateString("en-US", {
+                weekday: "short"
+            })
+        );
+
+        const entry = painHistory.find(function(item) {
+            return item.date === dateString;
+        });
+
+        scores.push(entry ? entry.score : null);
+    }
+
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = scores;
+
+    chart.update();
+}

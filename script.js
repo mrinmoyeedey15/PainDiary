@@ -2,6 +2,11 @@ const painChart = document.getElementById("painchart");
 
 let chart = null;
 
+let painHistory = JSON.parse(
+    localStorage.getItem("painHistory")
+) || [];
+
+
 if (painChart && typeof Chart !== "undefined") {
 
     chart = new Chart(painChart, {
@@ -15,7 +20,7 @@ if (painChart && typeof Chart !== "undefined") {
             datasets: [{
 
                 label: "Daily Pain Score",
-                data: [4, 2, 5, 7, 4, 6, 3],
+                data: [null, null, null, null, null, null, null],
                 backgroundColor: "#8fb5ab",
                 borderRadius: 6,
                 borderSkipped: false,
@@ -26,6 +31,10 @@ if (painChart && typeof Chart !== "undefined") {
         },
 
         options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
 
             scales: {
 
@@ -276,9 +285,90 @@ function validateForm() {
 }
 
 
-let painHistory = JSON.parse(
-    localStorage.getItem("painHistory")
-) || [];
+function updateSidebarUserUI() {
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("paindiaryCurrentUser")
+    );
+
+    document.querySelectorAll(".profile-name").forEach(function(element) {
+
+        element.textContent = currentUser
+            ? currentUser.name
+            : "Guest User";
+
+    });
+
+    document.querySelectorAll(".profile-description").forEach(function(element) {
+
+        element.textContent = currentUser
+            ? currentUser.email
+            : "Sign in to your account";
+
+    });
+
+    const welcome = document.querySelector(".welcome-text h1");
+
+    if (welcome && currentUser) {
+
+        welcome.textContent = "Welcome, " + currentUser.name;
+
+    }
+
+}
+
+
+function updatePainChart() {
+
+    if (!chart) return;
+
+    const today = new Date();
+
+    const startOfWeek = new Date(today);
+
+    startOfWeek.setDate(today.getDate() - today.getDay());
+
+    const labels = [];
+
+    const scores = [];
+
+    for (let i = 0; i < 7; i++) {
+
+        const currentDate = new Date(startOfWeek);
+
+        currentDate.setDate(startOfWeek.getDate() + i);
+
+        const day = String(currentDate.getDate()).padStart(2, "0");
+
+        const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+
+        const year = currentDate.getFullYear();
+
+        const dateString = day + "/" + month + "/" + year;
+
+        labels.push(
+            currentDate.toLocaleDateString("en-US", {
+                weekday: "short"
+            })
+        );
+
+        const entry = painHistory.find(function(item) {
+
+            return item.date === dateString;
+
+        });
+
+        scores.push(entry ? Number(entry.score) : null);
+
+    }
+
+    chart.data.labels = labels;
+
+    chart.data.datasets[0].data = scores;
+
+    chart.update();
+
+}
 
 
 function savePain() {
@@ -301,14 +391,30 @@ function savePain() {
 
     const date = new Date().toLocaleDateString("en-GB");
 
-    painHistory.unshift({
+    const newEntry = {
 
         date: date,
         score: Number(score),
         location: location,
         notes: notes
 
+    };
+
+    const existingIndex = painHistory.findIndex(function(entry) {
+
+        return entry.date === date;
+
     });
+
+    if (existingIndex !== -1) {
+
+        painHistory[existingIndex] = newEntry;
+
+    } else {
+
+        painHistory.unshift(newEntry);
+
+    }
 
     localStorage.setItem(
         "painHistory",
@@ -317,15 +423,7 @@ function savePain() {
 
     updateTodayPainCard();
 
-    const today = new Date().getDay();
-
-    if (chart) {
-
-        chart.data.datasets[0].data[today] = Number(score);
-
-        chart.update();
-
-    }
+    updatePainChart();
 
     showHistory();
 
@@ -350,6 +448,8 @@ function updateTodayPainCard() {
 
     const painMessage = document.querySelector(".pain-info p");
 
+    if (!painScore || !painMessage) return;
+
     if (todaysEntry) {
 
         painScore.textContent = todaysEntry.score + "/10";
@@ -370,6 +470,8 @@ function updateTodayPainCard() {
 function showHistory() {
 
     const historyList = document.getElementById("history-list");
+
+    if (!historyList) return;
 
     historyList.innerHTML = "";
 
@@ -422,3 +524,7 @@ document.querySelector(".login-form").addEventListener("submit", function(event)
 showHistory();
 
 updateTodayPainCard();
+
+updatePainChart();
+
+updateSidebarUserUI();
